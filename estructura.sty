@@ -1,0 +1,68 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{estructura}[2026/10/29 Semantica de tesis de posgrado v6]
+\newcounter{tituloPlan}
+\newcounter{subtituloPlan}[tituloPlan]
+\newcounter{apartadoPlan}[subtituloPlan]
+\renewcommand{\thetituloPlan}{\arabic{tituloPlan}}
+\renewcommand{\thesubtituloPlan}{\thetituloPlan.\arabic{subtituloPlan}}
+\renewcommand{\theapartadoPlan}{\thesubtituloPlan.\arabic{apartadoPlan}}
+\newcommand{\encabezadoGeneralidades}{\section*{I. GENERALIDADES}}
+\newcommand{\encabezadoPlan}{\section*{II. PLAN DE INVESTIGACIÓN}}
+\newcommand{\rotuloPlan}[1]{\subsection*{#1}}
+\newcommand{\tituloPlan}[1]{\refstepcounter{tituloPlan}\subsection*{\thetituloPlan. #1}}
+\newcommand{\subtituloPlan}[1]{\refstepcounter{subtituloPlan}\subsubsection*{\thesubtituloPlan. #1}}
+\newcommand{\subtituloPlanConTabla}[1]{%
+  \subtituloPlan{#1}%
+  \par\nobreak\vspace{12pt}%
+}
+\newcommand{\apartadoPlan}[1]{\refstepcounter{apartadoPlan}\tituloManual{\theapartadoPlan. #1}}
+\newcommand{\itemGeneral}[2]{\generalitem{#1}{#2}}
+\newcommand{\subitemGeneral}[2]{\generalsub{#1}{#2}}
+\newcommand{\rotuloGeneral}[2]{\tituloManual{#1. #2}}
+\newcommand{\rotuloTablaGeneral}[2]{\tituloManualTabla{#1. #2}}
+\newenvironment{listaTrasTitulo}{\begin{listatitulo}}{\end{listatitulo}}
+\newenvironment{listaNormal}{\begin{listacuerpo}}{\end{listacuerpo}}
+\newenvironment{listaRecursos}{\begin{listarecursos}}{\end{listarecursos}}
+\newcommand{\parrafoTesis}[1]{\par #1\par}
+
+\newcommand{\caratulaInforme}{%
+  \hypersetup{pageanchor=false}%
+  \begin{titlepage}\begin{cajaPortada}
+    \estiloInstitucion{\universidadTesis}{\escuelaTesis}{figuras/escudo.pdf}%
+    \gradoPortada{\MakeUppercase{Tesis para optar el grado de \gradoTesis}}%
+    \bloqueTituloPortada{\bfseries\MakeUppercase{\tituloTesis}}%
+    \estiloDatosPortada{\lineaTesis}{\sublineaTesis}{\autoraTesis}{\asesorTesis}%
+      {\orcidAsesor}{\sedeTesis, \anioTesis}{\resolucionTesis}%
+  \end{cajaPortada}\end{titlepage}%
+  \pagenumbering{Roman}\hypersetup{pageanchor=true}}
+\newcommand{\preliminar}[2][\centering]{%
+  \clearpage\phantomsection\estiloRotulo{#1}{#2}}
+\newcommand{\lugarFecha}{\par\noindent\sedeTesis, \fechaTesis.\par}
+\newcommand{\firmasInforme}{%
+  \estiloRubricas{\estiloFirma{\asesorTesis}{Asesor\par ORCID: \orcidAsesor}}%
+    {\estiloFirma{\autoraTesis}{Autora}}}
+\newcommand{\firmaAutora}{\estiloRubricas{\estiloFirma{\autoraTesis}{Autora}}{}}
+\newenvironment{paginaPersonal}[1]{%
+  \clearpage\begin{cajaPersonal}\estiloRotulo{\raggedleft}{#1}%
+}{\end{cajaPersonal}}
+\newcommand{\preliminarIndexado}[1]{%
+  \preliminar{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\indiceInforme}[3]{%
+  \preliminar[\raggedright]{#1}%
+  \ifnum#3=1\relax\addcontentsline{toc}{section}{#1}\fi
+  \begingroup\setlength{\parskip}{0pt}\setstretch{1.1}%
+  \@starttoc{#2}\endgroup\clearpage}
+\newcommand{\indicesInforme}{%
+  \clearpage\edef\finIndice{\number\numexpr\value{page}+4\relax}%
+  \indiceInforme{Índice general}{toc}{0}%
+  \loop\ifnum\value{page}<\finIndice\relax
+    \null\clearpage
+  \repeat
+  \indiceInforme{Índice de tablas}{lot}{1}%
+  \indiceInforme{Índice de figuras}{lof}}
+\newcounter{capituloInforme}
+\newcommand{\inicioInforme}{\clearpage\pagenumbering{arabic}}
+\newcommand{\portadillaCapitulo}[1]{%
+  \clearpage\thispagestyle{empty}\refstepcounter{capituloInforme}%
+  \estiloSeparador{CAPÍTULO \Roman{capituloInforme}}{\MakeUppercase{#1}}%
+  \clearpage}
