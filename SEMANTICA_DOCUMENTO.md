@@ -15,3 +15,11 @@ El proyecto utiliza XeLaTeX. El archivo principal es `main.tex`. La presentació
 | `\portadillaCapitulo` | Incrementa el contador del capítulo y cuenta su portadilla sin imprimir el folio. |
 
 La composición de los índices se actualiza en pasadas sucesivas de XeLaTeX. La portadilla del primer capítulo ocupa la página 1. El texto del capítulo comienza en la página 2.
+
+## Cuerpo del informe
+
+Después de cada portadilla, usar `\tituloCapitulo` con el mismo nombre. La jerarquía continúa con \seccionInforme, \subseccionInforme y \analisisInforme. El capítulo y el segundo nivel pasan a mayúsculas en el texto y en el índice. Los contadores dependen del nivel superior.
+
+Los encabezados dejan 6 pt antes del texto o del título siguiente. Usar listaTrasTitulo sin espacio manual. Para cerrar el informe, usar \tituloReferencias y una llamada a \referencia por obra citada.
+
+En los párrafos, vincular cada afirmación con su fundamento y con el caso concreto. Revisar la continuidad entre oraciones, la cobertura de cada fuente y la correspondencia entre las citas y las referencias.
