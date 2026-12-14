@@ -1,0 +1,11 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tablas}[2026/10/29 Herramientas de tablas de posgrado]
+\RequirePackage{array,tabularx,booktabs,pdflscape,xcolor,colortbl,caption}
+\newcommand{\tituloTabla}[2]{\noindent\textbf{Tabla #1}\par\noindent\emph{#2}\par\vspace{4pt}}
+\newcommand{\fuenteTabla}[1]{\par\vspace{9pt}\noindent{\small\raggedright Fuente: #1.\par}\vspace{3pt}}
+
+\newcommand{\iniciotablaHorizontal}{\arrayrulecolor{black}\setlength{\arrayrulewidth}{0.32pt}\setlength{\tabcolsep}{3pt}}
+
+\newcommand{\tablaSinSangria}{\par\noindent\ignorespaces}
+
+\newcommand{\celdaIndicadores}[1]{\begingroup\setlength{\parskip}{0pt}\begin{itemize}[leftmargin=1.1em,label=--,itemsep=1pt,parsep=0pt,topsep=0pt,partopsep=0pt]#1\end{itemize}\endgroup}
