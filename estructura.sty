@@ -66,3 +66,31 @@
   \clearpage\thispagestyle{empty}\refstepcounter{capituloInforme}%
   \estiloSeparador{CAPÍTULO \Roman{capituloInforme}}{\MakeUppercase{#1}}%
   \clearpage}
+
+\setcounter{tocdepth}{4}
+\newcounter{seccionInforme}[capituloInforme]
+\newcounter{subseccionInforme}[seccionInforme]
+\newcounter{analisisInforme}[subseccionInforme]
+\renewcommand{\theseccionInforme}{\arabic{capituloInforme}.\arabic{seccionInforme}}
+\renewcommand{\thesubseccionInforme}{\theseccionInforme.\arabic{subseccionInforme}}
+\renewcommand{\theanalisisInforme}{\thesubseccionInforme.\arabic{analisisInforme}}
+\providecommand{\theHseccionInforme}{}
+\providecommand{\theHsubseccionInforme}{}
+\providecommand{\theHanalisisInforme}{}
+\renewcommand{\theHseccionInforme}{\theseccionInforme}
+\renewcommand{\theHsubseccionInforme}{\thesubseccionInforme}
+\renewcommand{\theHanalisisInforme}{\theanalisisInforme}
+\newcommand{\tituloCapitulo}[1]{%
+  \phantomsection
+  \addcontentsline{toc}{section}{CAPÍTULO \Roman{capituloInforme}: \MakeUppercase{#1}}%
+  \estiloTituloInforme{\centering}{CAPÍTULO \Roman{capituloInforme}: \MakeUppercase{#1}}}
+\newcommand{\nivelInforme}[3]{%
+  \par\refstepcounter{#1}%
+  \addcontentsline{toc}{#2}{\protect\numberline{\csname the#1\endcsname}#3}%
+  \estiloTituloInforme{\raggedright}{\csname the#1\endcsname\quad #3}}
+\newcommand{\seccionInforme}[1]{\nivelInforme{seccionInforme}{subsection}{\MakeUppercase{#1}}}
+\newcommand{\subseccionInforme}[1]{\nivelInforme{subseccionInforme}{subsubsection}{#1}}
+\newcommand{\analisisInforme}[1]{\nivelInforme{analisisInforme}{paragraph}{#1}}
+\newcommand{\tituloReferencias}{%
+  \clearpage\phantomsection\addcontentsline{toc}{section}{REFERENCIAS}%
+  \estiloTituloReferencias{REFERENCIAS}}
