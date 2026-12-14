@@ -31,7 +31,7 @@
 \newlist{listacuerpo}{itemize}{1}
 \setlist[listacuerpo]{label={\raisebox{0.25ex}{\rule{0.8mm}{0.8mm}}},leftmargin=0.72cm,labelsep=.40cm,itemsep=0pt,parsep=0pt,topsep=3pt,partopsep=0pt}
 \newlist{listatitulo}{itemize}{1}
-\setlist[listatitulo]{label={\raisebox{0.25ex}{\rule{0.8mm}{0.8mm}}},leftmargin=0.72cm,labelsep=.40cm,itemsep=0pt,parsep=0pt,topsep=9pt,partopsep=0pt}
+\setlist[listatitulo]{label={\raisebox{0.25ex}{\rule{0.8mm}{0.8mm}}},leftmargin=0.72cm,labelsep=.40cm,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt}
 \newlist{listarecursos}{itemize}{1}
 \setlist[listarecursos]{label=\textendash,leftmargin=3.25cm,labelsep=.25cm,itemsep=0pt,topsep=1pt,parsep=0pt}
 \newcommand{\referencia}[1]{\par\begingroup\setlength{\parskip}{0pt}\noindent\hangindent=1.27cm\hangafter=1 #1\par\endgroup\vspace{9pt}}
@@ -49,7 +49,7 @@
 
 \newcommand{\tituloManualTabla}[1]{\par\noindent\textbf{#1}\par\nobreak\vspace{3pt}}
 
-\newcommand{\iniciarReferencias}{\par\vspace{10pt}\noindent}
+\newcommand{\iniciarReferencias}{\par\nobreak}
 
 \urlstyle{same}
 \AtBeginDocument{\urlstyle{same}}
@@ -82,7 +82,7 @@
   Modalidad: \modalidadTesis\par\endgroup}
 \newcommand{\estiloRotulo}[2]{%
   \par\begingroup\setlength{\parskip}{0pt}#1\bfseries #2\par\endgroup
-  \nobreak}
+  \nobreak\vskip-6pt\nobreak}
 \newcommand{\estiloFirma}[2]{%
   \begin{minipage}[t]{.48\linewidth}%
   \setlength{\parskip}{0pt}\setstretch{1.2}\raggedright
@@ -98,5 +98,17 @@
 \newcommand{\estiloSeparador}[2]{%
   \null\vfill
   \begingroup\raggedleft\setlength{\parskip}{0pt}%
-  \large\bfseries #1\par\vskip 30pt #2\par\endgroup
+  \large\bfseries #1\par\vskip 15pt #2\par\endgroup
   \vfill\null}
+
+% El cuerpo aporta 12 pt de parskip. Cada encabezado deja 6 pt netos.
+\newcommand{\estiloTituloInforme}[2]{%
+  \par\begingroup\setlength{\parskip}{12pt}%
+  #1\bfseries\interlinepenalty=10000\noindent #2\par\endgroup
+  \nobreak\vskip-6pt\nobreak\@afterindenttrue\@afterheading}
+\newcommand{\estiloTituloReferencias}[1]{%
+  \par\begingroup\centering\bfseries #1\par\endgroup
+  \nobreak\vskip6pt\nobreak}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1em}{2.6em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{2em}{3.5em}}
+\renewcommand*\l@paragraph{\@dottedtocline{4}{3em}{4.4em}}
