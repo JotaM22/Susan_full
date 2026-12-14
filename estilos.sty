@@ -1,0 +1,102 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{estilos}[2026/10/29 Plantilla posgrado]
+\RequirePackage[spanish,es-tabla]{babel}
+\RequirePackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\PackageWarningNoLine{estilos}{Times New Roman no disponible. Se usa Tinos SOLO para previsualizacion}\setmainfont{Tinos}}
+\RequirePackage[a4paper,margin=2.5cm]{geometry}
+\RequirePackage{graphicx}
+\RequirePackage{array,tabularx,booktabs,multirow,pdflscape,xcolor,colortbl,hhline}
+\RequirePackage{setspace,enumitem,ragged2e}
+\RequirePackage[none]{hyphenat}
+\RequirePackage{xurl}
+\RequirePackage{url}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{caption}
+\emergencystretch=3em
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{12pt}
+\AtBeginDocument{\setstretch{1.62}}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\normalfont\bfseries\normalsize}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\bfseries\normalsize}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\bfseries\normalsize}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{-12pt}
+\titlespacing*{\subsection}{0pt}{0pt}{-12pt}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-12pt}
+\newcommand{\tituloManual}[1]{\par\noindent\textbf{#1}\par\nobreak\vspace{-12pt}}
+\newcommand{\generalitem}[2]{\par\addvspace{3pt}\noindent\makebox[1.15cm][l]{\textbf{#1}}\textbf{#2}\par\nobreak\vspace{-5pt}}
+\newcommand{\generalsub}[2]{\par\addvspace{2pt}\noindent\hspace*{1.2cm}\makebox[1.35cm][l]{\textbf{#1}}\textbf{#2}\par\nobreak\vspace{-5pt}}
+\newlist{listacuerpo}{itemize}{1}
+\setlist[listacuerpo]{label={\raisebox{0.25ex}{\rule{0.8mm}{0.8mm}}},leftmargin=0.72cm,labelsep=.40cm,itemsep=0pt,parsep=0pt,topsep=3pt,partopsep=0pt}
+\newlist{listatitulo}{itemize}{1}
+\setlist[listatitulo]{label={\raisebox{0.25ex}{\rule{0.8mm}{0.8mm}}},leftmargin=0.72cm,labelsep=.40cm,itemsep=0pt,parsep=0pt,topsep=9pt,partopsep=0pt}
+\newlist{listarecursos}{itemize}{1}
+\setlist[listarecursos]{label=\textendash,leftmargin=3.25cm,labelsep=.25cm,itemsep=0pt,topsep=1pt,parsep=0pt}
+\newcommand{\referencia}[1]{\par\begingroup\setlength{\parskip}{0pt}\noindent\hangindent=1.27cm\hangafter=1 #1\par\endgroup\vspace{9pt}}
+
+\newcommand{\interlineadoGradoPortada}{1.35}
+\newcommand{\interlineadoTituloTesisPortada}{1.35}
+\newcommand{\gradoPortada}[1]{%
+  \par\begingroup\setstretch{\interlineadoGradoPortada}%
+  \bfseries #1\par\endgroup%
+}
+\newcommand{\bloqueTituloPortada}[1]{%
+  \par\vspace{.4cm}\noindent\rule{\textwidth}{.7pt}\par\vspace{.3cm}%
+  \begingroup\setstretch{\interlineadoTituloTesisPortada}#1\par\endgroup\vspace{.3cm}\noindent\rule{\textwidth}{.7pt}\par\vspace{.6cm}%
+}
+
+\newcommand{\tituloManualTabla}[1]{\par\noindent\textbf{#1}\par\nobreak\vspace{3pt}}
+
+\newcommand{\iniciarReferencias}{\par\vspace{10pt}\noindent}
+
+\urlstyle{same}
+\AtBeginDocument{\urlstyle{same}}
+\newcommand{\paginaHorizontalCentro}{\par\vfill\noindent\makebox[\linewidth][c]{\normalfont\normalsize\thepage}\par\vspace*{2mm}}
+
+\newenvironment{cajaPortada}{%
+  \setlength{\parskip}{0pt}\setlength{\parindent}{0pt}%
+  \setstretch{1}\centering
+}{\par}
+\newcommand{\estiloInstitucion}[3]{%
+  {\large\bfseries \MakeUppercase{#1}\par}\vskip 20pt
+  {\large \MakeUppercase{#2}\par}\vskip 12pt
+  \includegraphics[height=5.35cm]{#3}\par\vskip 14pt}
+\newcommand{\estiloFichaPortada}[2]{%
+  \noindent\makebox[5.25cm][l]{\bfseries #1}#2\par}
+\newcommand{\estiloDatosPortada}[7]{%
+  \begingroup\raggedright\setstretch{1.12}%
+  \estiloFichaPortada{Línea de investigación:}{#1}%
+  \estiloFichaPortada{Sublínea de investigación:}{#2}%
+  \vskip 8pt\textbf{Autora:}\par
+  {\centering #3\par}\vskip 8pt
+  \textbf{Jurado Evaluador:}\par
+  Presidente: \presidenteJurado\par
+  Secretario: \secretarioJurado\par
+  Vocal: \vocalJurado\par
+  \textbf{Asesor:}\par
+  {\centering #4\par Código ORCID: #5\par}%
+  \vfill{\centering\bfseries #6\par}%
+  \vskip 7pt R.D.\ #7\par
+  Modalidad: \modalidadTesis\par\endgroup}
+\newcommand{\estiloRotulo}[2]{%
+  \par\begingroup\setlength{\parskip}{0pt}#1\bfseries #2\par\endgroup
+  \nobreak}
+\newcommand{\estiloFirma}[2]{%
+  \begin{minipage}[t]{.48\linewidth}%
+  \setlength{\parskip}{0pt}\setstretch{1.2}\raggedright
+  \rule{.91\linewidth}{.45pt}\par
+  \small\bfseries #1\par\normalfont\small #2\par
+  \end{minipage}}
+\newcommand{\estiloRubricas}[2]{%
+  \par\vfill\noindent#1\hfill#2\par\vskip 2cm}
+\newenvironment{cajaPersonal}{%
+  \null\vfill\noindent\hfill\begin{minipage}{.88\linewidth}%
+  \raggedleft\setlength{\parskip}{12pt}%
+}{\par\end{minipage}\par\vskip 1.8cm}
+\newcommand{\estiloSeparador}[2]{%
+  \null\vfill
+  \begingroup\raggedleft\setlength{\parskip}{0pt}%
+  \large\bfseries #1\par\vskip 30pt #2\par\endgroup
+  \vfill\null}
